@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pré-Cadastro - Sistema de Agendamento Profissional</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <section class="pre-cadastro-section">
+        <div class="container">
+            <div class="pre-cadastro-content">
+                <div class="pre-cadastro-header">
+                    <h1>🚀 Parabéns! Você Tomou a Decisão Certa!</h1>
+                    <p class="subtitle">Preencha os dados abaixo para garantir seu acesso ao Sistema de Agendamento mais Poderoso e Moderno do Brasil</p>
+                </div>
+
+                <div class="pre-cadastro-form-container">
+                    <div class="form-section">
+                        <h2>Dados do Seu Negócio</h2>
+                        <form id="precadastroForm" class="pre-cadastro-form">
+                            <div class="form-group">
+                                <label for="nome">Nome Completo *</label>
+                                <input type="text" id="nome" name="nome" required placeholder="Seu nome completo">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="whatsapp">WhatsApp *</label>
+                                <input type="tel" id="whatsapp" name="whatsapp" required placeholder="(11) 99999-9999">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">E-mail *</label>
+                                <input type="email" id="email" name="email" required placeholder="seu@email.com">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="negocio">Tipo de Negócio *</label>
+                                <select id="negocio" name="negocio" required>
+                                    <option value="">Selecione seu tipo de negócio</option>
+                                    <option value="barbearia">Barbearia</option>
+                                    <option value="salao">Salão de Beleza</option>
+                                    <option value="estetica">Clínica de Estética</option>
+                                    <option value="consultorio">Consultório Médico/Odontológico</option>
+                                    <option value="personal">Personal Trainer</option>
+                                    <option value="nutricionista">Nutricionista</option>
+                                    <option value="psicologo">Psicólogo</option>
+                                    <option value="fisioterapeuta">Fisioterapeuta</option>
+                                    <option value="massoterapia">Massoterapia</option>
+                                    <option value="outro">Outro</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="atendimentos">Quantos atendimentos você faz por dia?</label>
+                                <select id="atendimentos" name="atendimentos">
+                                    <option value="">Selecione</option>
+                                    <option value="1-5">1 a 5 atendimentos</option>
+                                    <option value="6-10">6 a 10 atendimentos</option>
+                                    <option value="11-20">11 a 20 atendimentos</option>
+                                    <option value="20+">Mais de 20 atendimentos</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="cidade">Cidade *</label>
+                                <input type="text" id="cidade" name="cidade" required placeholder="Sua cidade">
+                            </div>
+
+                            <button type="submit" class="cta-button">
+                                CONFIRMAR PRÉ-CADASTRO E FALAR COM ESPECIALISTA
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="benefits-section">
+                        <h3>💎 O que você recebe HOJE:</h3>
+                        <ul class="benefits-list">
+                            <li>Acesso imediato ao sistema</li>
+                            <li>14 dias grátis para testar</li>
+                            <li>Configuração personalizada</li>
+                            <li>Treinamento completo</li>
+                            <li>Suporte prioritário</li>
+                            <li>Link personalizado exclusivo</li>
+                            <li>Integração WhatsApp automática</li>
+                        </ul>
+
+                        <div class="urgency-box">
+                            <h4>🔥 Últimas <span id="contador">10</span> vagas desta semana!</h4>
+                            <p>Após o preenchimento, você receberá uma ligação em até 30 minutos para configuração imediata.</p>
+                        </div>
+
+                        <div class="security-badges">
+                            <p>🔒 Seus dados estão 100% seguros</p>
+                            <p>📞 Sem spam, apenas 1 ligação para configuração</p>
+                            <p>⚡ Ativação em menos de 5 minutos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Contador regressivo de vagas
+        let contadorVagas = 10;
+        const elementoContador = document.getElementById('contador');
+        
+        // Configuração inicial do contador para ser bem visível
+        elementoContador.style.color = '#FFFFFF';
+        elementoContador.style.fontWeight = '900';
+        elementoContador.style.fontSize = '1.2em';
+        elementoContador.style.textShadow = '0 2px 4px rgba(0,0,0,0.9), 0 0 8px rgba(255,255,255,0.3)';
+        elementoContador.style.background = 'rgba(255,255,255,0.1)';
+        elementoContador.style.padding = '2px 6px';
+        elementoContador.style.borderRadius = '4px';
+        
+        function atualizarContador() {
+            if (contadorVagas > 1) {
+                contadorVagas--;
+                elementoContador.textContent = contadorVagas;
+                
+                if (contadorVagas <= 3) {
+                    elementoContador.style.color = '#FF4444';
+                    elementoContador.style.background = 'rgba(255,68,68,0.2)';
+                    elementoContador.style.animation = 'pulse 1s infinite';
+                } else {
+                    elementoContador.style.color = '#FFFFFF';
+                    elementoContador.style.background = 'rgba(255,255,255,0.1)';
+                }
+                
+                elementoContador.style.fontWeight = '900';
+                elementoContador.style.fontSize = '1.2em';
+                elementoContador.style.textShadow = '0 2px 4px rgba(0,0,0,0.9), 0 0 8px rgba(255,255,255,0.3)';
+                elementoContador.style.padding = '2px 6px';
+                elementoContador.style.borderRadius = '4px';
+            }
+        }
+        
+        // Inicia o contador após 3 segundos e depois a cada 8-15 segundos (tempo aleatório)
+        setTimeout(() => {
+            atualizarContador();
+            
+            function proximaAtualizacao() {
+                if (contadorVagas > 1) {
+                    const tempoAleatorio = Math.random() * (15000 - 8000) + 8000; // Entre 8-15 segundos
+                    setTimeout(() => {
+                        atualizarContador();
+                        proximaAtualizacao();
+                    }, tempoAleatorio);
+                }
+            }
+            
+            proximaAtualizacao();
+        }, 3000);
+
+        // Formulário
+        document.getElementById('precadastroForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const nome = formData.get('nome');
+            const whatsapp = formData.get('whatsapp').replace(/\D/g, '');
+            const negocio = formData.get('negocio');
+            
+            const mensagem = `Olá! Acabei de me cadastrar no Sistema de Agendamento.
+
+*Nome:* ${nome}
+*Negócio:* ${negocio}
+*WhatsApp:* ${formData.get('whatsapp')}
+*E-mail:* ${formData.get('email')}
+*Cidade:* ${formData.get('cidade')}
+
+Gostaria de receber mais informações e configurar meu teste grátis de 14 dias! 🚀`;
+
+            const whatsappUrl = `https://wa.me/5511998003954?text=${encodeURIComponent(mensagem)}`;
+            window.open(whatsappUrl, '_blank');
+        });
+
+        // Máscara para WhatsApp
+        document.getElementById('whatsapp').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            value = value.replace(/^(\d{2})(\d)/g, '($1) $2');
+            value = value.replace(/(\d)(\d{4})$/, '$1-$2');
+            e.target.value = value;
+        });
+    </script>
+</body>
+</html>

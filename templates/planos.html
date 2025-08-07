@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planos e Preços - Sistema de Agendamentos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <section class="planos-section">
+        <div class="container">
+            <div class="planos-header">
+                <h1>Planos & Agendamentos</h1>
+                <p class="subtitle">Escolha o plano ideal para o seu negócio</p>
+            </div>
+
+            <div class="planos-grid">
+                <!-- Plano Básico -->
+                <div class="plano-card plano-basico">
+                    <div class="plano-header">
+                        <h3>Básico</h3>
+                        <div class="plano-badge popular">Popular</div>
+                    </div>
+                    <div class="plano-preco">
+                        <span class="preco">R$ 49</span>
+                        <span class="periodo">/mês</span>
+                    </div>
+                    <ul class="plano-features">
+                        <li>✓ Funcionalidade de agendamento</li>
+                        <li>✓ Gestão de agenda</li>
+                        <li>✓ 1 profissional</li>
+                    </ul>
+                    <button class="btn-plano btn-basico">Escolher Plano</button>
+                </div>
+
+                <!-- Plano Intermediário -->
+                <div class="plano-card plano-intermediario">
+                    <div class="plano-header">
+                        <h3>Intermediário</h3>
+                        <div class="plano-badge recomendado">Recomendado</div>
+                    </div>
+                    <div class="plano-preco">
+                        <span class="preco">R$ 89</span>
+                        <span class="periodo">/mês</span>
+                    </div>
+                    <ul class="plano-features">
+                        <li>✓ Múltiplos profissionais</li>
+                        <li>✓ Integrações básicas</li>
+                        <li>✓ Relatórios mensais</li>
+                        <li>✓ Tudo do plano Básico</li>
+                    </ul>
+                    <button class="btn-plano btn-intermediario">Escolher Plano</button>
+                </div>
+
+                <!-- Plano Avançado -->
+                <div class="plano-card plano-avancado">
+                    <div class="plano-header">
+                        <h3>Avançado</h3>
+                        <div class="plano-badge premium">Premium</div>
+                    </div>
+                    <div class="plano-preco">
+                        <span class="preco">R$ 149</span>
+                        <span class="periodo">/mês</span>
+                    </div>
+                    <ul class="plano-features">
+                        <li>✓ Personalização completa</li>
+                        <li>✓ Relatórios mensais completos</li>
+                        <li>✓ Suporte prioritário</li>
+                        <li>✓ Tudo dos planos anteriores</li>
+                    </ul>
+                    <button class="btn-plano btn-avancado">Escolher Plano</button>
+                </div>
+            </div>
+
+            <div class="planos-info">
+                <h2>Sistema de Agendamentos</h2>
+                <p>Nossa solução de agendamentos oferece:</p>
+                <ul class="sistema-features">
+                    <li>📅 Calendário integrado com Google Calendar</li>
+                    <li>📧 Notificações automáticas por email e SMS</li>
+                    <li>👥 Interface intuitiva para clientes</li>
+                    <li>📊 Relatórios detalhados de agendamentos</li>
+                    <li>💳 Integração com sistemas de pagamento</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Botões dos planos
+        document.querySelectorAll('.btn-plano').forEach(button => {
+            button.addEventListener('click', function() {
+                const plano = this.classList.contains('btn-basico') ? 'Básico' :
+                             this.classList.contains('btn-intermediario') ? 'Intermediário' : 'Avançado';
+                
+                const mensagem = `Olá! Tenho interesse no plano ${plano} do Sistema de Agendamentos.
+
+Gostaria de receber mais informações sobre:
+- Funcionalidades incluídas
+- Processo de implementação
+- Suporte técnico
+- Forma de pagamento
+
+Aguardo contato! 🚀`;
+
+                const whatsappUrl = `https://wa.me/5511998003954?text=${encodeURIComponent(mensagem)}`;
+                window.open(whatsappUrl, '_blank');
+            });
+        });
+    </script>
+</body>
+</html>

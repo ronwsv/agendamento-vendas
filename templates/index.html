@@ -7,7 +7,8 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
-<body>
+    <body>
+        {% include '_logo-menuly.html' %}
     <header class="hero-section">
         <div class="container">
             <h1>Transforme Sua Agenda em uma Máquina de Faturamento Automática</h1>
@@ -177,34 +178,17 @@
                         <div class="plano-badge popular">Popular</div>
                     </div>
                     <div class="plano-preco">
-                        <span class="preco">R$ 49</span>
+                        <span class="preco">R$ 27</span>
                         <span class="periodo">/mês</span>
                     </div>
                     <ul class="plano-features">
-                        <li>✓ Funcionalidade de agendamento</li>
-                        <li>✓ Gestão de agenda</li>
+                        <li>✓ Agendamento fácil em menos de 1 minuto, basta informar o telefone</li>
+                        <li>✓ Consulta de agenda simplificada: com o número de telefone já confere seu agendamento</li>
+                        <li>✓ Controle de horários de funcionamento por dia da semana</li>
+                        <li>✓ Sistema de Notificações</li>
                         <li>✓ 1 profissional</li>
                     </ul>
                     <button class="btn-plano btn-basico" onclick="window.location.href='/pre-cadastro'">Escolher Plano</button>
-                </div>
-
-                <!-- Plano Intermediário -->
-                <div class="plano-card plano-intermediario">
-                    <div class="plano-header">
-                        <h3>Intermediário</h3>
-                        <div class="plano-badge recomendado">Recomendado</div>
-                    </div>
-                    <div class="plano-preco">
-                        <span class="preco">R$ 89</span>
-                        <span class="periodo">/mês</span>
-                    </div>
-                    <ul class="plano-features">
-                        <li>✓ Múltiplos profissionais</li>
-                        <li>✓ Integrações básicas</li>
-                        <li>✓ Relatórios mensais</li>
-                        <li>✓ Tudo do plano Básico</li>
-                    </ul>
-                    <button class="btn-plano btn-intermediario" onclick="window.location.href='/pre-cadastro'">Escolher Plano</button>
                 </div>
 
                 <!-- Plano Avançado -->
@@ -214,14 +198,20 @@
                         <div class="plano-badge premium">Premium</div>
                     </div>
                     <div class="plano-preco">
-                        <span class="preco">R$ 149</span>
+                        <span class="preco">R$ 44,90</span>
                         <span class="periodo">/mês</span>
                     </div>
                     <ul class="plano-features">
-                        <li>✓ Personalização completa</li>
-                        <li>✓ Relatórios mensais completos</li>
-                        <li>✓ Suporte prioritário</li>
-                        <li>✓ Tudo dos planos anteriores</li>
+                        <li>✓ Inclusão de mais profissionais com agendas independentes</li>
+                        <li>✓ Email automático para novos agendamentos (estabelecimento)</li>
+                        <li>✓ Painel Administrativo</li>
+                        <li>✓ Dashboard completo com métricas</li>
+                        <li>✓ Gestão de serviços (preço, duração)</li>
+                        <li>✓ Controle de horário de funcionamento</li>
+                        <li>✓ Consulta de agendamentos com filtros</li>
+                        <li>✓ Sistema de login para estabelecimentos</li>
+                        <li>✓ Lembretes por email para clientes</li>
+                        <li>✓ Tudo do plano Básico</li>
                     </ul>
                     <button class="btn-plano btn-avancado" onclick="window.location.href='/pre-cadastro'">Escolher Plano</button>
                 </div>
@@ -279,6 +269,7 @@
                     <h3>Pagamentos Online</h3>
                     <p>Receba pagamentos antecipados via PIX, cartão ou transferência. Reduza drasticamente os no-shows.</p>
                     <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=300&h=200&fit=crop" alt="Pagamentos Online" class="feature-image">
+                    <div class="coming-soon-badge">Em Breve</div>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">📧</div>
@@ -296,7 +287,11 @@
                     <div class="feature-icon">⚡</div>
                     <h3>Integração WhatsApp</h3>
                     <p>Confirmações, reagendamentos e atendimento direto pelo WhatsApp. Seus clientes vão amar!</p>
-                    <img src="https://images.unsplash.com/photo-1611606063065-ee7946f0787a?w=300&h=200&fit=crop" alt="WhatsApp Integration" class="feature-image">
+                                        <svg class="feature-image" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+                                            <circle cx="32" cy="32" r="32" fill="#25D366"/>
+                                            <path d="M32 16C23.1634 16 16 23.1634 16 32C16 34.9382 16.9375 37.6875 18.5625 39.9375L16 48L24.25 45.5C26.375 46.6875 29.0625 47.5 32 47.5C40.8366 47.5 48 40.3366 48 32C48 23.1634 40.8366 16 32 16ZM32 44.5C29.375 44.5 26.8125 43.75 24.75 42.5L24.25 42.25L20 43.5L21.25 39.25L21 38.75C19.5 36.8125 18.5 34.5 18.5 32C18.5 24.5442 24.5442 18.5 32 18.5C39.4558 18.5 45.5 24.5442 45.5 32C45.5 39.4558 39.4558 44.5 32 44.5ZM38.5 36.5C38.25 36.375 36.75 35.625 36.5 35.5C36.25 35.375 36.125 35.3125 35.875 35.6875C35.625 36.0625 35.125 36.6875 34.9375 36.9375C34.75 37.1875 34.5625 37.2188 34.25 37.0938C33.9375 36.9688 32.9375 36.6875 31.75 35.75C30.8125 35.0625 30.125 34.125 29.9375 33.8125C29.75 33.5 29.875 33.375 30 33.25C30.125 33.125 30.25 32.9375 30.375 32.75C30.5 32.5625 30.5625 32.4375 30.6875 32.25C30.8125 32.0625 30.75 31.9375 30.6875 31.8125C30.625 31.6875 30.0625 30.25 29.8125 29.625C29.5625 29 29.3125 29.0625 29.125 29.0625C28.9375 29.0625 28.75 29.0625 28.5625 29.0625C28.375 29.0625 28.0625 29.125 27.8125 29.375C27.5625 29.625 27 30.1875 27 31.25C27 32.3125 27.8125 33.375 27.9375 33.5625C28.0625 33.75 29.25 35.5 31.25 36.75C33.25 38 34.6875 38.0625 35.25 37.9375C35.8125 37.8125 36.75 37.25 36.9375 36.75C37.125 36.25 37.125 35.9375 37.0625 35.8125C37 35.6875 36.75 35.625 36.5 35.5Z" fill="white"/>
+                                        </svg>
+                    <div class="coming-soon-badge">Em Breve</div>
                 </div>
             </div>
         </div>
@@ -338,8 +333,7 @@
         <div class="container">
             <h2>Não deixe seus concorrentes saírem na frente.</h2>
             <p>A diferença entre profissionais medianos e os que dominam o mercado está nas ferramentas que usam.</p>
-            <button class="cta-button" onclick="window.location.href='/pre-cadastro'">QUERO MEU TESTE GRÁTIS DE 14 DIAS</button>
-            <button class="cta-button-secondary" onclick="window.location.href='/planos'" style="margin-top: 16px; background: transparent; border: 2px solid var(--accent-color); color: var(--accent-color);">VER PLANOS E PREÇOS</button>
+            <button class="cta-button" onclick="window.location.href='/pre-cadastro'">QUERO MEU TESTE GRÁTIS DE 7 DIAS</button>
         </div>
     </footer>
 

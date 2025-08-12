@@ -16,6 +16,10 @@
                     <p class="subtitle">Preencha os dados abaixo para garantir seu acesso ao Sistema de Agendamento mais Poderoso e Moderno do Brasil</p>
                 </div>
 
+                <div class="bonus-alert" style="background: #f5f3ff; border: 2px solid #a78bfa; color: #4c1d95; border-radius: 12px; padding: 20px 24px; margin-bottom: 32px; font-size: 1.15rem; font-weight: 500; box-shadow: 0 2px 8px #0001;">
+                    <strong>🎁 BÔNUS EXCLUSIVO:</strong> Ao se cadastrar, você já ganha um <b>super bônus</b> com dicas incríveis para o seu negócio decolar!<br>
+                    Este conteúdo poderia ser vendido separadamente, mas está sendo <b>disponibilizado gratuitamente</b> para você como presente de boas-vindas. Aproveite!
+                </div>
                 <div class="pre-cadastro-form-container">
                     <div class="form-section">
                         <h2>Dados do Seu Negócio</h2>
@@ -78,7 +82,7 @@
                         <h3>💎 O que você recebe HOJE:</h3>
                         <ul class="benefits-list">
                             <li>Acesso imediato ao sistema</li>
-                            <li>14 dias grátis para testar</li>
+                            <li>7 dias grátis para testar</li>
                             <li>Configuração personalizada</li>
                             <li>Treinamento completo</li>
                             <li>Suporte prioritário</li>
@@ -156,27 +160,46 @@
         }, 3000);
 
         // Formulário
-        document.getElementById('precadastroForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            const formData = new FormData(this);
-            const nome = formData.get('nome');
-            const whatsapp = formData.get('whatsapp').replace(/\D/g, '');
-            const negocio = formData.get('negocio');
-            
-            const mensagem = `Olá! Acabei de me cadastrar no Sistema de Agendamento.
 
-*Nome:* ${nome}
-*Negócio:* ${negocio}
-*WhatsApp:* ${formData.get('whatsapp')}
-*E-mail:* ${formData.get('email')}
-*Cidade:* ${formData.get('cidade')}
+                document.getElementById('precadastroForm').addEventListener('submit', function(e) {
+                        e.preventDefault();
+                        const form = this;
+                        const formData = new FormData(form);
+                        const nome = formData.get('nome');
+                        const whatsapp = formData.get('whatsapp').replace(/\D/g, '');
+                        const negocio = formData.get('negocio');
+                        const email = formData.get('email');
+                        const cidade = formData.get('cidade');
 
-Gostaria de receber mais informações e configurar meu teste grátis de 14 dias! 🚀`;
-
-            const whatsappUrl = `https://wa.me/5511998003954?text=${encodeURIComponent(mensagem)}`;
-            window.open(whatsappUrl, '_blank');
-        });
+                        // Envia formulário normalmente (POST)
+                        fetch(window.location.pathname, {
+                                method: 'POST',
+                                body: new FormData(form)
+                        })
+                        .then(response => {
+                                // Limpa formulário e mostra aviso personalizado
+                                form.reset();
+                                document.querySelector('.form-section').innerHTML = `
+                                    <div class="bonus-alert" style="background: #f5f3ff; border: 2px solid #a78bfa; color: #4c1d95; border-radius: 12px; padding: 20px 24px; margin-bottom: 32px; font-size: 1.15rem; font-weight: 500; box-shadow: 0 2px 8px #0001;">
+                                        <strong>🎉 Cadastro realizado!</strong><br>
+                                        Você vai receber no seu email o super bônus exclusivo Menuly para seu negócio decolar.<br>
+                                        <b>Confira sua caixa de entrada!</b>
+                                    </div>
+                                    <button id="btnWhatsapp" class="cta-button" style="margin-top:24px;">Falar com Especialista no WhatsApp</button>
+                                `;
+                                // Botão WhatsApp
+                                document.getElementById('btnWhatsapp').onclick = function() {
+                                    const mensagem = `Olá! Acabei de me cadastrar no Sistema de Agendamento.\n\n*Nome:* ${nome}\n*Negócio:* ${negocio}\n*WhatsApp:* ${formData.get('whatsapp')}\n*E-mail:* ${email}\n*Cidade:* ${cidade}\n\nGostaria de receber mais informações e configurar meu teste grátis de 7 dias! 🚀`;
+                                    const whatsappUrl = `https://wa.me/5511998003954?text=${encodeURIComponent(mensagem)}`;
+                                    window.open(whatsappUrl, '_blank');
+                                };
+                                // Impede voltar para o formulário
+                                window.history.pushState(null, '', window.location.href);
+                                window.onpopstate = function() {
+                                    window.history.go(1);
+                                };
+                        });
+                });
 
         // Máscara para WhatsApp
         document.getElementById('whatsapp').addEventListener('input', function(e) {

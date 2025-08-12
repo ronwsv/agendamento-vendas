@@ -1,3 +1,16 @@
+/* Logo Menuly - alinhado à esquerda, sem bordas */
+.logo-menuly {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    border: none;
+    border-radius: 0;
+    padding: 16px 32px;
+    width: fit-content;
+    background: #fff;
+}
 /* Reset e Configurações Globais */
 :root {
     /* Paleta Moderna "Power & Elegance" */
@@ -1086,6 +1099,22 @@ section {
 .feature-card:hover .feature-image {
     transform: scale(1.05);
     box-shadow: var(--shadow-xl);
+}
+
+.coming-soon-badge {
+    position: absolute;
+    top: 20px;
+    right: -30px;
+    background: linear-gradient(45deg, #F59E0B, #D97706);
+    color: white;
+    padding: 8px 40px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transform: rotate(45deg);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 2;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
 }
 
 /* Before After Section */
